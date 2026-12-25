@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Banka hareketleri ile kendi kayıtlarını eşleştirir, farkın nereden geldiğini kuruşu kuruşuna açıklar. Dosyalar cihazından çıkmaz.">
+<title>Mutabakat Masası</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <h1>Mutabakat Masası</h1>
+  <p class="lead">Banka hareketleriyle kendi kayıtların neden tutmuyor? İki dosyayı bırak, fark kuruşu kuruşuna açıklansın.</p>
+</header>
+<main>
+  <section class="inputs">
+    <div class="file bank" id="d-left">
+      <h2>Banka</h2>
+      <p id="n-left">Hesap hareketleri (CSV)</p>
+      <input id="f-left" type="file" accept=".csv,.txt,.tsv,text/csv"><label class="btn" for="f-left">Dosya seç</label>
+    </div>
+    <div class="file book" id="d-right">
+      <h2>Defter</h2>
+      <p id="n-right">Muhasebe, ERP ya da sipariş kayıtları (CSV)</p>
+      <input id="f-right" type="file" accept=".csv,.txt,.tsv,text/csv"><label class="btn" for="f-right">Dosya seç</label>
+    </div>
+    <div class="opts">
+      <label for="days">Valör farkı (gün)</label><input id="days" type="number" min="0" max="30" value="3" inputmode="numeric">
+      <label for="fee">Kesinti sınırı (%)</label><input id="fee" type="number" min="0" max="20" step="0.1" value="3.5" inputmode="decimal">
+      <button id="demo" class="btn main" type="button">Örnekle dene</button>
+    </div>
+  </section>
+  <p class="soft">Dosyalar bu cihazda okunur, hiçbir yere gönderilmez.</p>
+  <p id="msg" role="status"></p>
+
+  <section id="out" hidden>
+    <h2 id="verdict"></h2>
+    <div id="eq" class="eq"></div>
+    <div class="bar"><div id="tabs" class="tabs" role="group" aria-label="Süzgeç"></div>
+      <div class="acts"><button id="copy" class="btn" type="button">Açık kalemleri kopyala</button><button id="save" class="btn" type="button">Sonucu indir (CSV)</button></div></div>
+    <p id="tip" class="soft"></p>
+    <ol id="list"></ol>
+    <button id="more" class="btn" type="button" hidden>Daha fazla göster</button>
+  </section>
+</main>
+<script src="src/engine.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
